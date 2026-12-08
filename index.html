@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>카메라 체스</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header><h1>카메라 체스</h1><span id="engineState">Stockfish 연결 중</span></header>
+<div class="layout">
+<section aria-label="카메라">
+ <div class="camera"><video id="video" autoplay muted playsinline></video><canvas id="overlay" aria-label="체스판 보정 및 이동 안내"></canvas><p id="placeholder">카메라를 연결하면 여기에 체스판이 표시됩니다.</p></div>
+ <div class="toolbar"><label for="devices">카메라</label><select id="devices"><option value="">자동 선택</option></select><button id="connect">카메라 켜기</button><button id="calibrate" disabled>보드 보정</button></div>
+ <div class="toolbar zoomControls"><label for="zoom">영상 줌</label><input id="zoom" type="range" min="0.5" max="1.5" value="1" step="0.1" disabled><output id="zoomValue" for="zoom">1.0×</output><button id="resetZoom" disabled>줌 초기화</button></div>
+ <p id="cameraHint">카메라를 체스판 위에 고정하고 보드 전체가 보이게 맞추세요.</p>
+</section>
+<aside>
+ <section class="panel"><h2>경기 설정</h2>
+ <div class="settings"><label>AI 기물 색<select id="aiColor"><option value="b">흑</option><option value="w">백</option></select></label>
+ <label>AI 난이도<select id="level"><option value="1">쉬움</option><option value="8" selected>보통</option><option value="18">어려움</option></select></label></div>
+ <p id="setup">상대는 백입니다. 실물판에서 백은 1·2행, 흑은 7·8행에 기본 배치하세요.</p>
+ <button class="primary" id="start" disabled>경기 시작</button><button id="reset" disabled>경기 종료</button>
+ </section>
+ <section class="panel play"><h2>현재 차례</h2><p id="status" role="status" aria-live="polite">카메라를 켜고 체스판을 보정하세요.</p>
+ <div id="pending" hidden></div>
+ <div class="toolbar voiceControls"><label><input id="voiceEnabled" type="checkbox" checked> 음성 안내</label><button id="repeatVoice" disabled>다시 듣기</button></div>
+ <div id="choices" class="toolbar" hidden></div>
+ <details id="manual" hidden><summary>카메라가 수를 읽지 못했을 때</summary>
+ <p>실물판에서 이동을 끝낸 후 실제로 둔 수를 확인하세요.</p>
+ <div class="toolbar"><select id="legal" aria-label="실제로 둔 수"></select><button id="confirm">이동 확인</button></div></details>
+ </section>
+ <section class="panel"><h2>경기 기록</h2><ol id="history"></ol><p id="emptyHistory">아직 기록된 수가 없습니다.</p>
+ <details id="capturePanel"><summary>이동 전후 캡처</summary>
+ <div class="toolbar"><select id="captureGame" aria-label="캡처 경기"></select><select id="captureStep" aria-label="캡처 단계"></select></div>
+ <p id="captureState" role="status"></p>
+ <div id="capturePair" hidden><figure id="beforeCapture"><figcaption>이동 전</figcaption><img id="beforeImage" alt="이전 단계의 체스판"></figure><figure><figcaption id="afterCaption">이동 후</figcaption><img id="afterImage" alt="선택한 단계의 체스판"></figure></div>
+ </details></section>
+</aside></div></main>
+<script type="module" src="app.mjs"></script></body></html>
